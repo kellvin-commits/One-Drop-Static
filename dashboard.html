@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Drop Plumbers - Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-tint"></i>
+                    <span>One Drop Plumbers</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="#gallery" class="nav-item" data-section="gallery">
+                    <i class="fas fa-images"></i>
+                    Gallery
+                </a>
+                <a href="#projects" class="nav-item" data-section="projects">
+                    <i class="fas fa-tools"></i>
+                    Projects
+                </a>
+                <a href="#messages" class="nav-item" data-section="messages">
+                    <i class="fas fa-envelope"></i>
+                    Messages
+                </a>
+                <a href="#videos" class="nav-item" data-section="videos">
+              <i class="fas fa-cog"></i>
+                 Videos
+                  </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+                    <a href="#profiles" class="nav-item" data-section="profiles">
+        <i class="fas fa-cog"></i>
+        Profiles
+    </a>
+                <a href="#logout" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+
+                
+                  <div class="welcome-container">
+                      <h2 class="welcome"><br><span class="wel-span">User</span></h2>
+                     </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Dashboard Section -->
+                <section class="section active" id="dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div class="stat-number" id="image-num" >0</div>
+                            <div class="stat-label">Gallery Images</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="stat-number" id="project-num" >0</div>
+                            <div class="stat-label">Active Projects</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-number" id="message-num" >0</div>
+                            <div class="stat-label">New Messages</div>
+                        </div>
+                          <div class="stat-card">
+                         <div class="stat-icon">
+                          <i class="fas fa-video"></i>
+                      </div>
+                      <div class="stat-number" id="video-num" >0</div>
+                         <div class="stat-label">Videos</div>
+                     </div>
+                        
+                      </div>
+                       <div class="card">
+                        <h2>Welcome to One Drop Plumbers Admin Dashboard</h2>
+                        <p>Manage your plumbing company's digital presence from this centralized dashboard. Navigate through the sections using the sidebar to manage gallery images, projects, messages, and settings.</p>
+                    </div>
+                </section>
+
+                <!-- Gallery Section -->
+                <section class="section" id="gallery">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Gallery Management</h2>
+                            <button class="btn btn-primary" onclick="showAddImageModal()">
+                                <i class="fas fa-plus"></i> Add Image
+                            </button>
+                        </div>
+                        <div class="gallery-grid" id="galleryGrid">
+                            <!-- Gallery items will be populated here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section class="section" id="projects">
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Projects Management</h2>
+                            <button class="btn btn-primary" onclick="showAddProjectModal()">
+                                <i class="fas fa-plus"></i> Add Project
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Project Name</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectsTable">
+                                    <!-- Projects will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Messages Section -->
+                <section class="section" id="messages">
+                    <div class="card">
+                        <h2>Messages</h2>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>From</th>
+                                        <th>Subject</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messagesTable">
+                                    <!-- Messages will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                   <section class="section" id="videos">
+                         <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom:2rem;">
+               <h2>Video Management</h2>
+               <button class="btn btn-primary" onclick="showAddVideoModal()">
+                   <i class="fas fa-plus"></i> Add Video
+               </button>
+           </div>
+           <div class="video-grid" id="videos">
+               <!-- Video items will be populated here -->
+           </div>
+       </div>
+   </section>
+
+
+                    <section class="section" id="profiles">
+                       <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom:2rem;">
+             <h2>Profile Management</h2>
+             <button class="btn btn-primary" onclick="showProfileModal()">
+                 <i class="fas fa-plus"></i> Add Profile
+             </button>
+         </div>
+         <div class="profile-grid" id="profiles">
+             <!-- Video items will be populated here -->
+         </div>
+     </div>
+ </section>
+
+                <!-- Settings Section -->
+                <section class="section" id="settings">
+                    <div class="card">
+                        <h2>Settings</h2>
+                        <div style="display: grid; gap: 2rem; max-width: 600px;">
+                            <div class="form-group">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" id="name" name="name" class="form-input" value="One Drop Plumbers">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="email" name="email" class="form-input" value="admin@onedropplumbers.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" value="+1 (555) 123-4567">
+                            </div>
+                             <div class="form-group">
+                     <label class="form-label">Url</label>
+                            <input type="url" id="url" name="url" class="form-input" value="https://facebook.com">
+                               </div>
+                            <div class="form-group">
+                                <label class="form-label">Address</label>
+                                <textarea id="address" name="address" class="form-input form-textarea">123 Main Street, Anytown, State 12345</textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Modal Title</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modalContent">
+                <!-- Modal content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
